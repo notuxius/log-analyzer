@@ -19,6 +19,7 @@ The project demonstrates modern Python development practices including:
 - Generate TXT, JSON, CSV, or HTML reports
 - Read plain text and `.gz` compressed log files
 - Real-time log monitoring with `--follow`
+- Initial async log streaming support
 - Rich terminal UI for console report output
 - Stream log files lazily using iterators
 - Detect malformed log entries
