@@ -1,3 +1,4 @@
+import asyncio
 import gzip
 from pathlib import Path
 
@@ -19,6 +20,44 @@ def test_log_loader_follow_exists(tmp_path: Path) -> None:
     loader = LogLoader(log_file)
 
     assert hasattr(loader, "follow")
+
+
+@pytest.mark.asyncio
+async def test_log_loader_follow_async_exists(tmp_path: Path) -> None:
+    log_file = tmp_path / "log.txt"
+    log_file.write_text("", encoding="utf-8")
+
+    loader = LogLoader(log_file)
+
+    assert hasattr(loader, "follow_async")
+
+
+@pytest.mark.asyncio
+async def test_log_loader_follow_async_reads_new_lines(
+    tmp_path: Path,
+) -> None:
+    log_file = tmp_path / "log.txt"
+    log_file.write_text("", encoding="utf-8")
+
+    loader = LogLoader(log_file)
+
+    async def append_log() -> None:
+        await asyncio.sleep(0.1)
+
+        with log_file.open("a", encoding="utf-8") as file:
+            file.write("2026-04-10 10:00:00 INFO Application started\n")
+
+    append_task = asyncio.create_task(append_log())
+
+    async for entry in loader.follow_async(
+        poll_interval=0.01,
+    ):
+        assert entry.message == "Application started"
+
+        loader.stop()
+        break
+
+    await append_task
 
 
 def test_log_loader_returns_iterator(tmp_path: Path) -> None:

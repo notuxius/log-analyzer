@@ -1,6 +1,7 @@
+import asyncio
 import gzip
 import time
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 from typing import TextIO
 
@@ -80,6 +81,32 @@ class LogLoader:
 
                 if not line:
                     time.sleep(poll_interval)
+                    continue
+
+                line = line.rstrip("\n")
+
+                if not line.strip():
+                    continue
+
+                log_entry = self._parse_line(line)
+
+                if log_entry is not None:
+                    yield log_entry
+
+    async def follow_async(self, poll_interval: float = 1.0) -> AsyncIterator[LogEntry]:
+        if not self.log_file.exists():
+            raise LogFileNotFoundError(f"Log file {self.log_file} doesn't exist.")
+
+        self._running = True
+
+        with self.log_file.open(encoding="utf-8") as file:
+            file.seek(0, 2)
+
+            while self._running:
+                line = file.readline()
+
+                if not line:
+                    await asyncio.sleep(poll_interval)
                     continue
 
                 line = line.rstrip("\n")
