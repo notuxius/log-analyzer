@@ -13,6 +13,10 @@ class Loader(Protocol):
     def load(self) -> Iterator[LogEntry]: ...
 
 
+class Filter(Protocol):
+    def matches(self, entry: LogEntry) -> bool: ...
+
+
 class Summarizer(Protocol):
     def summarize(self, entries: Iterable[LogEntry]) -> LogSummary: ...
 

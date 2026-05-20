@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from log_analyzer.config import AppConfig
+from log_analyzer.filter import LogFilter
 from log_analyzer.formatter import FormatterFactory
 from log_analyzer.loader import LogLoader
 from log_analyzer.logger import AppLogger
@@ -15,24 +16,28 @@ class AppContainer:
         self.config = config
         self.logger = logger
 
-    def create_formatter(self) -> Formatter:
-        return FormatterFactory.create(self.config.format_type)
-
-    def create_processor(self) -> LogProcessor:
-        return LogProcessor(
-            loader=self.create_loader(),
-            summarizer=self.create_summarizer(),
-            formatter=self.create_formatter(),
-        )
-
     def create_loader(self) -> LogLoader:
         return LogLoader(self.config.input_path, logger=self.logger)
+
+    def create_filter(self) -> LogFilter:
+        return LogFilter(self.config.min_log_level)
 
     def create_summarizer(self) -> LogSummarizer:
         return LogSummarizer()
 
+    def create_formatter(self) -> Formatter:
+        return FormatterFactory.create(self.config.format_type)
+
     def create_saver(self) -> Saver:
         return ReportSaver(self.config.output_path)
+
+    def create_processor(self) -> LogProcessor:
+        return LogProcessor(
+            loader=self.create_loader(),
+            log_filter=self.create_filter(),
+            summarizer=self.create_summarizer(),
+            formatter=self.create_formatter(),
+        )
 
     def run(self) -> tuple[str, Path]:
         processor = self.create_processor()

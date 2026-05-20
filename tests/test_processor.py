@@ -1,3 +1,4 @@
+from log_analyzer.filter import LogFilter
 from log_analyzer.formatter import TextFormatter
 from log_analyzer.loader import LogLoader
 from log_analyzer.processor import LogProcessor
@@ -9,6 +10,7 @@ from tests.fakes.fake_loader import FakeLoader
 def test_log_processor_with_fakes() -> None:
     processor = LogProcessor(
         loader=FakeLoader(),
+        log_filter=LogFilter(),
         summarizer=LogSummarizer(),
         formatter=FakeFormatter(),
     )
@@ -31,6 +33,7 @@ def test_log_processor_returns_formatted_report(tmp_path):
 
     processor = LogProcessor(
         loader=LogLoader(log_file),
+        log_filter=LogFilter(),
         summarizer=LogSummarizer(),
         formatter=TextFormatter(),
     )
@@ -41,3 +44,35 @@ def test_log_processor_returns_formatted_report(tmp_path):
     assert "INFO: 1" in report
     assert "ERROR: 1" in report
     assert "- Something failed" in report
+
+
+def test_log_processor_filters_entries_below_min_level(
+    tmp_path,
+) -> None:
+    log_file = tmp_path / "log.txt"
+
+    log_file.write_text(
+        "\n".join(
+            [
+                "2026-04-10 10:00:00 DEBUG Debug message",
+                "2026-04-10 10:01:00 INFO Info message",
+                "2026-04-10 10:02:00 WARNING Warning message",
+                "2026-04-10 10:03:00 ERROR Error message",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    processor = LogProcessor(
+        loader=LogLoader(log_file),
+        log_filter=LogFilter(min_log_level="WARNING"),
+        summarizer=LogSummarizer(),
+        formatter=TextFormatter(),
+    )
+
+    report = processor.process()
+
+    assert "DEBUG: 0" in report
+    assert "INFO: 0" in report
+    assert "WARNING: 1" in report
+    assert "ERROR: 1" in report
