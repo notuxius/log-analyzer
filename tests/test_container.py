@@ -19,7 +19,7 @@ def test_app_container_runs_pipeline(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    config = AppConfig.create(
+    config = AppConfig(
         input_path=input_path,
         output_path=output_path,
         format_type="txt",

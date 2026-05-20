@@ -30,7 +30,7 @@ class ConfigLoader:
                 f"{', '.join(missing_fields)}"
             )
 
-        return AppConfig.create(
+        return AppConfig(
             input_path=data["input_path"],
             output_path=data["output_path"],
             format_type=data["format_type"],

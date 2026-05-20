@@ -1,6 +1,6 @@
 import argparse
 
-from log_analyzer.constants import APP_NAME, APP_VERSION
+from log_analyzer.constants import APP_NAME, APP_VERSION, LOG_LEVELS
 from log_analyzer.formatter import available_formats
 
 
@@ -33,8 +33,14 @@ def parse_args() -> argparse.Namespace:
         "--log-level",
         default="INFO",
         type=str.upper,
-        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+        choices=LOG_LEVELS,
         help="Logging level.",
+    )
+    parser.add_argument(
+        "--min-log-level",
+        type=str.upper,
+        choices=LOG_LEVELS,
+        help="Filter logs below this severity level.",
     )
     parser.add_argument(
         "--quiet",

@@ -96,6 +96,7 @@ class FormatterFactory:
     @classmethod
     def create(cls, format_type: str) -> Formatter:
         format_type = format_type.lower()
+
         try:
             formatter_class = cls.FORMATTER_REGISTRY[format_type]
         except KeyError as error:

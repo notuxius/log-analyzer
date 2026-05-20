@@ -23,8 +23,11 @@ def main() -> int:
         if args.config:
             config = ConfigLoader(args.config).load()
         else:
-            config = AppConfig.create(
-                input_path=args.input, output_path=args.output, format_type=args.format
+            config = AppConfig(
+                input_path=args.input,
+                output_path=args.output,
+                format_type=args.format,
+                min_log_level=args.min_log_level,
             )
 
         container = AppContainer(config, logger)
