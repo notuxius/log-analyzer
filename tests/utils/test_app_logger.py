@@ -1,7 +1,7 @@
 import logging
 
 from log_analyzer.core.constants import APP_NAME
-from log_analyzer.utils.logger import AppLogger
+from log_analyzer.utils.app_logger import AppLogger
 
 
 def test_logger_uses_requested_level() -> None:

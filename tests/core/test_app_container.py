@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from log_analyzer.config.app_config import AppConfig
-from log_analyzer.core.container import AppContainer
-from log_analyzer.utils.logger import AppLogger
+from log_analyzer.core.app_container import AppContainer
+from log_analyzer.utils.app_logger import AppLogger
 
 
 def test_app_container_runs_pipeline(tmp_path: Path) -> None:

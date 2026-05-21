@@ -12,7 +12,7 @@ from log_analyzer.exceptions import (
 )
 from log_analyzer.models.log_models import LogEntry
 from log_analyzer.parsers.log_parser import LogParser
-from log_analyzer.utils.logger import AppLogger
+from log_analyzer.utils.app_logger import AppLogger
 
 
 class LogLoader:

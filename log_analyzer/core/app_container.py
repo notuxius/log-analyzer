@@ -1,14 +1,14 @@
 from pathlib import Path
 
 from log_analyzer.config.app_config import AppConfig
+from log_analyzer.core.log_processor import LogProcessor
 from log_analyzer.core.log_summarizer import LogSummarizer
-from log_analyzer.core.processor import LogProcessor
 from log_analyzer.core.protocols import Formatter, Saver
 from log_analyzer.filters.log_filter import LogFilter
 from log_analyzer.formatters import FormatterFactory
 from log_analyzer.loaders.log_loader import LogLoader
-from log_analyzer.output.saver import ReportSaver
-from log_analyzer.utils.logger import AppLogger
+from log_analyzer.output.report_saver import ReportSaver
+from log_analyzer.utils.app_logger import AppLogger
 
 
 class AppContainer:

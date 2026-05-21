@@ -1,10 +1,10 @@
 from log_analyzer.cli.args import parse_args
 from log_analyzer.config.app_config import AppConfig
 from log_analyzer.config.config_loader import ConfigLoader
-from log_analyzer.core.container import AppContainer
+from log_analyzer.core.app_container import AppContainer
 from log_analyzer.exceptions import LogAnalyzerError
-from log_analyzer.output.console import AppConsole
-from log_analyzer.utils.logger import AppLogger
+from log_analyzer.output.app_console import AppConsole
+from log_analyzer.utils.app_logger import AppLogger
 
 
 def main() -> int:

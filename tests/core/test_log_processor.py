@@ -1,5 +1,5 @@
+from log_analyzer.core.log_processor import LogProcessor
 from log_analyzer.core.log_summarizer import LogSummarizer
-from log_analyzer.core.processor import LogProcessor
 from log_analyzer.filters.log_filter import LogFilter
 from log_analyzer.formatters import TextFormatter
 from log_analyzer.loaders.log_loader import LogLoader
