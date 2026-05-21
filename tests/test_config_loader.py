@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from log_analyzer.config_loader import ConfigLoader
+from log_analyzer.config.config_loader import ConfigLoader
 from log_analyzer.exceptions import LogFileNotFoundError
 
 

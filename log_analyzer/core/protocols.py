@@ -2,7 +2,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Protocol
 
-from log_analyzer.models import LogEntry, LogSummary
+from log_analyzer.models.log_models import LogEntry, LogSummary
 
 
 class Parser(Protocol):

@@ -3,7 +3,7 @@ import pytest
 from log_analyzer.exceptions import (
     EmptyReportError,
 )
-from log_analyzer.saver import (
+from log_analyzer.output.saver import (
     ReportSaver,
 )
 

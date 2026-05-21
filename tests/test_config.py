@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from log_analyzer.config import AppConfig
+from log_analyzer.config.app_config import AppConfig
 from log_analyzer.exceptions import UnsupportedFormatError
 
 

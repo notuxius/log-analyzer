@@ -1,6 +1,6 @@
 import logging
 
-from log_analyzer.constants import APP_NAME
+from log_analyzer.core.constants import APP_NAME
 
 
 class AppLogger:

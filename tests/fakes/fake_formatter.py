@@ -1,4 +1,4 @@
-from log_analyzer.models import LogSummary
+from log_analyzer.models.log_models import LogSummary
 
 
 class FakeFormatter:

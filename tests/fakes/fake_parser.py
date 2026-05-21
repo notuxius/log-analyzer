@@ -1,4 +1,4 @@
-from log_analyzer.models import LogEntry, LogLevel
+from log_analyzer.models.log_models import LogEntry, LogLevel
 
 
 class FakeParser:

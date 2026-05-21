@@ -2,7 +2,7 @@ import json
 from json import JSONDecodeError
 from pathlib import Path
 
-from log_analyzer.config import AppConfig
+from log_analyzer.config.app_config import AppConfig
 from log_analyzer.exceptions import InvalidConfigError, LogFileNotFoundError
 
 

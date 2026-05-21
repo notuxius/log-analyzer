@@ -5,14 +5,14 @@ from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 from typing import TextIO
 
+from log_analyzer.core.protocols import Parser
 from log_analyzer.exceptions import (
     EmptyLogFileError,
     LogFileNotFoundError,
 )
-from log_analyzer.logger import AppLogger
-from log_analyzer.models import LogEntry
-from log_analyzer.parser import LogParser
-from log_analyzer.protocols import Parser
+from log_analyzer.models.log_models import LogEntry
+from log_analyzer.parsers.log_parser import LogParser
+from log_analyzer.utils.logger import AppLogger
 
 
 class LogLoader:

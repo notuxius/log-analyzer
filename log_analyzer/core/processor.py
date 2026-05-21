@@ -1,4 +1,4 @@
-from log_analyzer.protocols import Filter, Formatter, Loader, Summarizer
+from log_analyzer.core.protocols import Filter, Formatter, Loader, Summarizer
 
 
 class LogProcessor:

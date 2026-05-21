@@ -1,7 +1,7 @@
 import json
 import textwrap
 
-from log_analyzer.formatter import (
+from log_analyzer.formatters import (
     CsvFormatter,
     FormatterFactory,
     HtmlFormatter,
@@ -9,7 +9,7 @@ from log_analyzer.formatter import (
     TextFormatter,
     available_formats,
 )
-from log_analyzer.models import LogSummary
+from log_analyzer.models.log_models import LogSummary
 from tests.fakes.fake_formatter import FakeFormatter
 
 

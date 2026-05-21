@@ -1,7 +1,7 @@
 import re
 
 from log_analyzer.exceptions import InvalidLogLevelError
-from log_analyzer.models import LogEntry, LogLevel
+from log_analyzer.models.log_models import LogEntry, LogLevel
 
 
 class LogParser:

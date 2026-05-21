@@ -1,7 +1,7 @@
 import argparse
 
-from log_analyzer.constants import APP_NAME, APP_VERSION, LOG_LEVELS
-from log_analyzer.formatter import available_formats
+from log_analyzer.core.constants import APP_NAME, APP_VERSION, LOG_LEVELS
+from log_analyzer.formatters import available_formats
 
 
 def parse_args() -> argparse.Namespace:

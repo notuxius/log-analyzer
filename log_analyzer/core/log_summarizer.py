@@ -1,6 +1,6 @@
 from collections.abc import Iterable
 
-from log_analyzer.models import LogEntry, LogLevel, LogSummary
+from log_analyzer.models.log_models import LogEntry, LogLevel, LogSummary
 
 
 class LogSummarizer:

@@ -1,8 +1,8 @@
 import pytest
 
 from log_analyzer.exceptions import InvalidLogLevelError
-from log_analyzer.models import LogLevel
-from log_analyzer.parser import LogParser
+from log_analyzer.models.log_models import LogLevel
+from log_analyzer.parsers.log_parser import LogParser
 
 
 def test_log_parser_parses_valid_info_entry() -> None:

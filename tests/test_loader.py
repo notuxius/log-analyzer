@@ -8,8 +8,8 @@ from log_analyzer.exceptions import (
     EmptyLogFileError,
     LogFileNotFoundError,
 )
-from log_analyzer.loader import LogLoader
-from log_analyzer.models import LogLevel
+from log_analyzer.loaders.log_loader import LogLoader
+from log_analyzer.models.log_models import LogLevel
 from tests.fakes.fake_parser import FakeParser
 
 
