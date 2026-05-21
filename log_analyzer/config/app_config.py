@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -10,8 +8,8 @@ from log_analyzer.models.log_models import LogLevel
 
 @dataclass
 class AppConfig:
-    input_path: Path
-    output_path: Path
+    input_path: Path | str
+    output_path: Path | str
     format_type: str
     min_log_level: LogLevel | None = None
 
