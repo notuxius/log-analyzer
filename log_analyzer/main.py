@@ -1,4 +1,4 @@
-from log_analyzer.cli.args import parse_args
+from log_analyzer.cli.args import parse_args, resolve_log_level
 from log_analyzer.config.app_config import AppConfig
 from log_analyzer.config.config_loader import ConfigLoader
 from log_analyzer.core.app_container import AppContainer
@@ -9,14 +9,9 @@ from log_analyzer.utils.app_logger import AppLogger
 
 def main() -> int:
     args = parse_args()
-    if args.quiet:
-        log_level = "ERROR"
-    elif args.verbose:
-        log_level = "DEBUG"
-    else:
-        log_level = args.log_level
+    log_level = resolve_log_level(args)
 
-    logger = AppLogger(log_level)
+    logger = AppLogger(log_level.value)
     logger.debug("Starting log analysis")
 
     try:

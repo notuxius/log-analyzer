@@ -11,9 +11,9 @@ class LogFilter:
 
     def __init__(
         self,
-        min_log_level: str | None = None,
+        min_log_level: LogLevel | None = None,
     ) -> None:
-        self.min_log_level = LogLevel(min_log_level) if min_log_level else None
+        self.min_log_level = min_log_level
 
     def matches(self, entry: LogEntry) -> bool:
         if self.min_log_level is None:

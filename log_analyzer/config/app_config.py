@@ -5,6 +5,7 @@ from pathlib import Path
 
 from log_analyzer.exceptions import UnsupportedFormatError
 from log_analyzer.formatters import FormatterFactory
+from log_analyzer.models.log_models import LogLevel
 
 
 @dataclass
@@ -12,7 +13,7 @@ class AppConfig:
     input_path: Path
     output_path: Path
     format_type: str
-    min_log_level: str | None = None
+    min_log_level: LogLevel | None = None
 
     def __post_init__(self) -> None:
         self.input_path = Path(self.input_path)
