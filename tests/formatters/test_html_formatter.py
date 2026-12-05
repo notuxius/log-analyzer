@@ -11,7 +11,7 @@ def test_html_formatter_returns_html_report() -> None:
         "info_count": 1,
         "warning_count": 0,
         "error_count": 1,
-        "error_messages": ["Something failed"],
+        "error_messages": ["Something failed", "Expected <file> & name"],
     }
 
     report = HtmlFormatter().format(summary)
@@ -20,3 +20,4 @@ def test_html_formatter_returns_html_report() -> None:
     assert "<h1>Log Report</h1>" in report
     assert "<li>DEBUG: 1</li>" in report
     assert "<li>Something failed</li>" in report
+    assert "<li>Expected &lt;file&gt; &amp; name</li>" in report

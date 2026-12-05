@@ -1,10 +1,13 @@
+from html import escape
+
 from log_analyzer.models.log_models import LogSummary
 
 
 class HtmlFormatter:
     def format(self, summary: LogSummary) -> str:
         error_items = "\n".join(
-            f"<li>{error_message}</li>" for error_message in summary["error_messages"]
+            f"<li>{escape(error_message)}</li>"
+            for error_message in summary["error_messages"]
         )
 
         if not error_items:

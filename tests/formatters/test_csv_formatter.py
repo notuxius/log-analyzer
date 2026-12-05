@@ -20,3 +20,6 @@ def test_csv_formatter_returns_csv_report() -> None:
     assert "total_lines,3" in report
     assert "debug_count,1" in report
     assert "error_messages,Something failed" in report
+
+    summary["error_messages"] = ["  =10"]
+    assert "error_messages,'  =10" in CsvFormatter().format(summary)

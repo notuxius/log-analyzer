@@ -15,6 +15,11 @@ class CsvFormatter:
         writer.writerow(["info_count", summary["info_count"]])
         writer.writerow(["warning_count", summary["warning_count"]])
         writer.writerow(["error_count", summary["error_count"]])
-        writer.writerow(["error_messages", "; ".join(summary["error_messages"])])
+        messages = "; ".join(summary["error_messages"])
+        if messages.startswith(("\t", "\r", "\n")) or messages.lstrip().startswith(
+            ("=", "+", "-", "@", "＝", "＋", "－", "＠")
+        ):
+            messages = "'" + messages
+        writer.writerow(["error_messages", messages])
 
         return output.getvalue().strip()
